@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pip, by himself</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 18px; background: #161a26; color: #e8ecf6; font: 17px/1.4 system-ui, sans-serif; }
+  /* A whole number of screen pixels for each dot, or some dots get wider than others. */
+  canvas { image-rendering: pixelated; width: 432px; height: 582px; cursor: pointer; }
+  input { width: 432px; box-sizing: border-box; padding: 10px 14px; font: inherit; color: inherit; background: #0d1019; border: 1px solid #55607e; border-radius: 8px; }
+</style>
+<canvas width="144" height="194"></canvas>
+<input placeholder="Type here, or click Pip" aria-label="Type here">
+<script>
+// The smallest thing that brings a mascot to life. It needs a picture made by app/scripts/sitting.py, and nothing else from Nocturne.
+const WIDE = 144, HIGH = 194, LEGS = 5, BODY = 9, HEAD = 10
+const AWAKE = 0, ASLEEP = 1, HAPPY = 2, FLICK = 3
+const pen = document.querySelector('canvas').getContext('2d'), sheet = new Image()
+
+// ---- drawing: the parts are below each other in one picture, and go on top of each other in this order
+const part = (n, down = 0) => pen.drawImage(sheet, 0, n * HIGH, WIDE, HIGH, 0, down, WIDE, HIGH)
+let shown = ''
+function draw(l) {
+  const key = Object.values(l).join()
+  if (key === shown) return // Nothing's changed, so nothing's drawn.
+  shown = key
+  pen.clearRect(0, 0, WIDE, HIGH)
+  part(l.tail); part(LEGS + l.legs); part(BODY); part(HEAD + l.head, l.nod)
+}
+
+// ---- deciding: what they look like at any moment, worked out from the time and what's happened. Nothing else is kept.
+let typed = -1e9, poked = -1e9, came = performance.now()
+const dice = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v) } // Always the same for the same number.
+/** Something short, once every so often, but never at a time you'd expect. */
+const now = (t, every, long, salt) => { const n = Math.floor(t / every), u = t - n * every - dice(n * 7 + salt) * (every - long); return u >= 0 && u < long }
+function look(ms) {
+  const t = ms / 1000, quiet = ms - Math.max(typed, poked, came), key = ms - typed
+  if (quiet > 20000) return { tail: 2, legs: 0, head: ASLEEP, nod: 2 }
+  const head = ms - poked < 1200 ? HAPPY : now(t, 3.7, 0.15, 1) ? ASLEEP : now(t, 6.1, 0.3, 2) ? FLICK : AWAKE
+  return { tail: Math.round(2 + 2 * Math.sin(t / 3.4 * Math.PI * 2)), legs: key < 200 ? 1 + (Math.floor(typed / 900) % 2) : 0, head, nod: key < 110 ? 1 : 0 }
+}
+
+// ---- running: a few times a second is plenty for pixel art, and not at all while they're asleep or out of sight
+let timer = 0
+function tick() {
+  clearTimeout(timer)
+  if (document.hidden || !sheet.complete) return
+  const l = look(performance.now())
+  draw(l)
+  if (performance.now() - Math.max(typed, poked, came) <= 20000) timer = setTimeout(tick, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 60)
+}
+document.querySelector('input').oninput = () => { typed = performance.now(); tick() }
+document.querySelector('canvas').onclick = () => { poked = performance.now(); tick() }
+document.onvisibilitychange = tick
+sheet.onload = tick
+sheet.src = 'sitting.webp'
+</script>
+</html>

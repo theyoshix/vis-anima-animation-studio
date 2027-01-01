@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "features": [
+      "installed"
+    ],
+    "beforeBuildCommand": "npm run build && node scripts/pack.mjs && node scripts/notices.mjs"
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "theyoshix",
+    "homepage": "https://github.com/theyoshix/vis-anima-animation-studio",
+    "copyright": "© 2026 theyoshix",
+    "shortDescription": "Paints and animates pixel art characters",
+    "resources": {
+      "pack/": "",
+      "notices.txt": "licenses.txt"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "icons/installer-side.bmp",
+        "headerImage": "icons/installer-top.bmp"
+      }
+    }
+  }
+}

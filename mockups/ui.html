@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Studio mockups</title>
+<style>
+@font-face { font-family: Saira; font-weight: 500; src: url('../node_modules/@fontsource/saira-semi-condensed/files/saira-semi-condensed-latin-500-normal.woff2'); }
+@font-face { font-family: Saira; font-weight: 700; src: url('../node_modules/@fontsource/saira-semi-condensed/files/saira-semi-condensed-latin-700-normal.woff2'); }
+:root {
+  --bg: #071d2b; --wash: radial-gradient(70% 90% at 62% 38%, #16516d 0, #0c3348 48%, #071d2b 100%);
+  --panel: rgb(13 49 69 / 72%); --plate: linear-gradient(155deg, rgb(190 242 255 / 25%), rgb(120 205 235 / 9%) 42%, rgb(120 205 235 / 15%)); --edge: rgb(200 246 255 / 62%); --edge2: rgb(164 236 255 / 20%);
+  --raised: rgb(164 236 255 / 12%); --line: rgb(164 236 255 / 32%); --text: #ecfbff; --muted: #b4d6e2; --light: #a4ecff; --on-light: #06283a; --spark: #ff9a55; --on-spark: #2b1000; --ok: #7df0b2; --bad: #ff9aa5;
+  --stage: radial-gradient(60% 62% at 50% 46%, #3f93b4, #1b5a78 55%, #0e3b53); --ghost: brightness(0) invert(.75) sepia(.3) hue-rotate(150deg); --ghost-o: .2;
+  --cut: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --rim: #e1faff; color-scheme: dark; font: 500 16px/1.35 Saira, sans-serif;
+}
+:root[data-theme=light] {
+  --bg: #d5e6ed; --wash: radial-gradient(70% 90% at 62% 38%, #fbfeff 0, #e0eff5 50%, #c9dee7 100%); --panel: rgb(244 251 253 / 78%);
+  --plate: linear-gradient(155deg, rgb(255 255 255 / 95%), rgb(222 241 248 / 70%) 42%, rgb(236 249 253 / 92%)); --edge: #fff; --edge2: rgb(8 72 100 / 22%);
+  --raised: rgb(8 72 100 / 9%); --line: rgb(8 72 100 / 32%); --text: #06283a; --muted: #38596a; --light: #0b5f82; --on-light: #f4fcff; --spark: #b84a00; --on-spark: #fff; --ok: #0a6b3d; --bad: #a81c30;
+  --stage: radial-gradient(60% 62% at 50% 46%, #fff, #e3f2f8 60%, #c8dfe9); --ghost: brightness(0); --ghost-o: .13; --rim: #0b5f82; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: 46px minmax(0, 1fr) 46px; overflow: hidden; color: var(--text); background: var(--wash), var(--bg); user-select: none; }
+.calm body { background: var(--bg); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; list-style: none; } h2 { font-size: 21px; } h3 { font-size: 16px; }
+button { border: 0; padding: 6px 14px; font: inherit; color: inherit; background: var(--raised); clip-path: var(--cut); cursor: pointer; white-space: nowrap; }
+button:hover { background: var(--line); } button[aria-pressed=true], .main { background: var(--light); color: var(--on-light); } button[aria-pressed=true]:hover, .main:hover { background: var(--text); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: -3px; }
+img { display: block; image-rendering: pixelated; } .ghost { filter: var(--ghost); opacity: var(--ghost-o); }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--line); }
+.row { display: flex; align-items: center; gap: 6px; } .push { margin-left: auto; } .muted { color: var(--muted); } .set { display: flex; gap: 3px; }
+.panel { background: var(--panel); clip-path: var(--cut); padding: 14px; }
+.plate { position: relative; background: var(--plate); clip-path: var(--cut); box-shadow: inset 1.5px 1.5px 0 var(--edge), inset -1px -1px 0 var(--edge2); }
+.top { display: flex; align-items: center; gap: 16px; padding: 0 16px; } .top b { font-size: 18px; } .top b span { font-weight: 500; color: var(--muted); }
+.view { display: none; padding: 0 12px 12px; min-height: 0; gap: 12px; } .view.on { display: grid; }
+.demo { display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--text); color: var(--bg); } .demo button { background: none; } .demo button[aria-pressed=true] { background: var(--bg); color: var(--text); } .demo p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Board */
+#board { grid-template-rows: minmax(0, 1fr); grid-template-columns: 218px minmax(0, 1fr) 356px; }
+.shelf { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.proj { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 0 10px; width: 100%; padding: 7px 10px 7px 7px; text-align: left; background: var(--panel); white-space: normal; }
+.proj img { grid-row: 1 / 4; width: 74px; height: 74px; object-fit: cover; object-view-box: inset(16% 20% 20% 16%); } .proj b { align-self: end; } .proj small { font-size: 15px; opacity: .85; align-self: start; }
+.bar { height: 5px; background: var(--line); align-self: start; } .bar i { display: block; height: 100%; background: var(--ok); } .proj[aria-pressed=true] .bar { background: color-mix(in srgb, currentColor 28%, transparent); } .proj[aria-pressed=true] .bar i { background: currentColor; }
+.mid { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; min-width: 0; }
+.scenes { min-height: 0; display: flex; flex-wrap: wrap; align-content: start; gap: 10px 18px; overflow-y: auto; }
+.scene h3 { display: flex; gap: 8px; margin-bottom: 5px; } .scene ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.cell { padding: 0; width: 112px; height: 118px; } .cell:hover { background: var(--plate); box-shadow: inset 0 0 0 2px var(--light); } .cell[aria-pressed=true] { background: var(--plate); color: inherit; box-shadow: inset 0 0 0 3px var(--light); }
+.cell img { width: 112px; height: 94px; object-fit: contain; object-view-box: inset(5% 4% 4% 2%); } .cell span { display: block; font-size: 15px; line-height: 22px; }
+.cell.check::after { content: ''; position: absolute; top: 0; left: 0; border: 11px solid; border-color: var(--spark) transparent transparent var(--spark); }
+.cell.pick { box-shadow: inset 0 0 0 3px var(--spark); }
+.tray { display: flex; align-items: center; gap: 12px; } .tray b { font-size: 20px; }
+.insp { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.wipe { position: relative; width: 100%; aspect-ratio: 1; background: var(--stage); clip-path: var(--cut); overflow: hidden; cursor: ew-resize; flex: none; }
+.wipe img { position: absolute; inset: 0; width: 100%; height: 100%; } .wipe .over { clip-path: inset(0 calc(100% - var(--x)) 0 0); } .wipe i { position: absolute; inset: 0 auto 0 var(--x); width: 2px; background: var(--text); }
+.wipe span { position: absolute; bottom: 6px; padding: 1px 9px; background: var(--panel); font-size: 15px; }
+
+/* Glass */
+#glass { grid-template: minmax(0, 1fr) 130px / minmax(0, 1fr) 372px; }
+.deep { position: relative; display: grid; place-items: center; overflow: hidden; perspective: 1500px; background: var(--stage); clip-path: var(--cut); }
+.stack { position: relative; width: 600px; height: 600px; transform-style: preserve-3d; transform: translateX(calc(var(--s) * -40px)) rotateX(calc(var(--s) * 10deg)) rotateY(calc(var(--s) * 40deg)) scale(calc(1 - var(--s) * .3)); transition: transform .35s; }
+.calm .stack, .calm .layer { transition: none; }
+.layer { position: absolute; inset: 0; transform: translateZ(calc(var(--n) * var(--s) * 210px)); transition: transform .35s, opacity .2s; background: linear-gradient(155deg, rgb(215 247 255 / calc(var(--s) * 26%)), rgb(150 220 245 / calc(var(--s) * 7%)) 45%); box-shadow: inset 0 0 0 1.5px rgb(from var(--rim) r g b / calc(var(--s) * 85%)); }
+.layer img { width: 600px; height: 600px; } .layer img[alt=Painting] { filter: url(#nogreen); } .layer span { position: absolute; top: 10px; left: 14px; padding: 1px 10px; font-size: 22px; font-weight: 700; background: var(--panel); opacity: var(--s); } .layer.off { opacity: 0; }
+.deep .tools { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 14px; } .deep .name { position: absolute; top: 14px; left: 18px; }
+input[type=range] { appearance: none; width: 180px; height: 24px; margin: 0; background: linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat; cursor: pointer; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 24px; background: var(--light); clip-path: polygon(0 0, 65% 0, 100% 25%, 100% 100%, 35% 100%, 0 75%); }
+.spot { position: absolute; border: 2px solid var(--spark); pointer-events: none; }
+.loupes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .loupe { height: 166px; background-color: #2b7391; background-repeat: no-repeat; image-rendering: pixelated; clip-path: var(--cut); } .loupes figcaption { font-size: 15px; text-align: center; }
+.checks button { display: flex; width: 100%; justify-content: space-between; margin-bottom: 4px; } .checks .done::after { content: 'Looked at'; opacity: .8; } .checks button:not(.done)::after { content: 'Not yet'; color: var(--spark); } .checks [aria-pressed=true]:not(.done)::after { color: inherit; }
+.film { grid-column: 1 / 3; display: flex; gap: 6px; overflow-x: auto; } .film .cell { flex: none; }
+.cell.kept::before { content: ''; position: absolute; right: 0; top: 0; width: 100%; height: 5px; background: var(--ok); }
+
+/* Timeline */
+#time { grid-template: minmax(0, 1fr) auto / 176px minmax(0, 1fr); }
+.scn { grid-row: 1 / 3; display: flex; flex-direction: column; gap: 6px; min-height: 0; } .scn button { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; } .scn button { padding: 6px; background: var(--panel); text-align: left; } .scn button[aria-pressed=true] { background: var(--light); } .scn img { width: 100%; flex: 1; min-height: 0; object-fit: contain; object-view-box: inset(14% 4% 12% 4%); } .scn span { padding-left: 6px; }
+.live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .live figure { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--stage); clip-path: var(--cut); } .live img { width: 400px; height: 400px; } .live figcaption { position: absolute; top: 10px; left: 14px; font-size: 18px; font-weight: 700; } .live .row { position: absolute; bottom: 12px; left: 12px; }
+.live figure::after { content: ''; position: absolute; inset: 0; box-shadow: inset 1.5px 1.5px 0 var(--edge), inset -1px -1px 0 var(--edge2); pointer-events: none; }
+.lanes { position: relative; display: grid; gap: 6px; } .lane { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; } .lane ol { display: flex; gap: 0; } .lane li { position: relative; flex: var(--w) 1 0; min-width: 58px; display: flex; }
+.step { width: calc(100% - 4px); height: 70px; padding: 0; } .step img { height: 70px; width: 100%; object-fit: contain; object-view-box: inset(4% 4% 6% 4%); } .step[aria-current=true] { box-shadow: inset 0 0 0 3px var(--light); background: var(--plate); }
+.plus { position: absolute; z-index: 2; right: -11px; top: 23px; width: 24px; height: 24px; padding: 0; background: var(--light); color: var(--on-light); opacity: 0; font-weight: 700; line-height: 22px; } .lane li:hover .plus, .plus:focus-visible, .plus.on { opacity: 1; } .plus.on { background: var(--spark); color: var(--on-spark); }
+.ruler { margin-left: 92px; display: flex; font-size: 15px; } .ruler span { flex: var(--w) 1 0; min-width: 58px; color: var(--muted); }
+.ask { position: absolute; z-index: 5; right: 20px; bottom: 308px; width: 560px; padding: 16px; background: var(--bg); box-shadow: inset 0 0 0 2px var(--spark); clip-path: var(--cut); display: none; grid-template-columns: 120px 120px 1fr; gap: 10px; } .ask.on { display: grid; } .ask figure { height: 146px; } .ask img { width: 120px; height: 120px; } .ask figcaption { width: 120px; text-align: center; font-size: 15px; } .ask .in { grid-column: 1 / 4; padding: 9px 12px; border: 1px solid var(--line); background: none; color: inherit; font: inherit; width: 100%; } .ask .row { grid-column: 1 / 4; }
+.hole { display: grid; place-items: center; width: 120px; height: 120px; border: 2px dashed var(--spark); font-size: 34px; }
+</style>
+</head>
+<body>
+<header class="top"><b>Vis Anima <span>Animation Studio</span></b><span id="crumb" class="muted"></span><span class="push muted" id="work"></span><button id="theme">Light</button><button id="calm" aria-pressed="false">Calm</button></header>
+
+<main class="view" id="board">
+  <nav class="shelf" aria-label="Outfits"></nav>
+  <section class="mid"><div class="panel row"><h2 id="pname"></h2><span id="pcount" class="muted"></span><div class="set push" id="filter"></div></div><div class="scenes"></div>
+    <div class="panel tray"><b id="tn"></b><span class="muted" id="tx"></span><div class="set push" id="how"><button aria-pressed="true">Google</button><button>This PC</button></div><button class="main" id="paint">Paint</button></div></section>
+  <aside class="panel insp"></aside>
+</main>
+
+<main class="view" id="glass">
+  <section class="deep"><div class="stack"></div><div class="name"><h2 id="gname"></h2></div><div class="tools"><div class="set" id="lay"></div><label class="row push">Spread<input type="range" id="spread" min="0" max="100" value="100"></label></div></section>
+  <aside class="panel insp"><div class="loupes"><figure><div class="loupe" id="l1"></div><figcaption>Painting</figcaption></figure><figure><div class="loupe" id="l2"></div><figcaption>Dots</figcaption></figure></div><h3>Look at</h3><div class="checks"></div><p class="muted" id="gnote"></p><div class="row" style="margin-top:auto"><button class="main" id="keep" style="flex:1">Keep</button><button id="redo">Redo</button><button>Edit dots</button></div></aside>
+  <div class="film"></div>
+</main>
+
+<main class="view" id="time">
+  <nav class="scn" aria-label="Scenes"></nav><div class="live"></div>
+  <section class="panel lanes"><div class="row"><button class="main" id="play">Stop</button><div class="set" id="speed"><button aria-pressed="true">Normal</button><button>Half</button><button>Quarter</button></div><span class="push muted" id="ms"></span></div><div class="ruler"></div><div id="lanes" style="display:grid;gap:6px"></div></section>
+  <div class="ask" role="dialog" aria-label="New frame"></div>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="nogreen" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 -3 3 1.4 0"/></filter></svg>
+<footer class="demo"><b>Mockup</b><div class="set" id="which"></div><p id="idea"></p></footer>
+<script>
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], R = '../Results/'
+const NAMES = ['Umbrella', 'Hug 1', 'Hug 2', 'Hug 3', 'Hug 4', 'Kneel 1', 'Kneel 2', 'Kneel 3', 'Kneel 4', 'Sleep', 'Drowsy', 'Stretch 1', 'Stretch 2', 'Stretch 3', 'Stretch 4', 'Kick', 'Pulls', 'Pop', 'Drops', 'Lifts', 'Puts down', 'Leans', 'One sock', 'Other sock', 'Holds']
+const file = (n) => `${String(n).padStart(2, '0')} ${NAMES[n - 1]}.png`, url = (p) => encodeURI(p).replace(/'/g, '%27')
+const hers = (n) => url(`${R}Frames to paint/${n < 17 ? '1, every outfit' : '2, only with boots or socks'}/${file(n)}`)
+const from = (d, f, l) => Object.fromEntries(l.map((n) => [n, { dir: d, sub: f }])), span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i)
+const P = [
+  { name: 'Hoodie', own: true, has: {}, all: span(1, 25) },
+  { name: 'Gold Coat', has: from('Gold Coat 2', 'Nocturne colors', span(1, 16)), all: span(1, 25), check: [] },
+  { name: 'Pajamas', has: { ...from('Pajamas 1', 'New way', [2, 3, 4, 5]), ...from('Pajamas, light soles 1', 'New way', [8, 10, 16]) }, all: span(1, 16), check: [8, 10, 16] },
+]
+const pic = (p, n) => (p.own ? hers(n) : p.has[n] && url(`${R}Dots/${p.has[n].dir}/${p.has[n].sub}/${file(n)}`)), painting = (p, n) => (p.own ? hers(n) : url(`${R}Dots/${p.has[n].dir}/Paintings/${file(n)}`))
+const SCENES = [['Hug', [1, 2, 3, 4, 5]], ['Kneel', [6, 7, 8, 9]], ['Kick', [16]], ['Lying', [10, 11]], ['Stretch', [12, 13, 14, 15]], ['Boots off', [17, 18, 19, 20, 21, 22]], ['Socks off', [23, 24, 25]]]
+const MOVES = { Hug: [[1, 1100], [2, 70], [3, 70], [4, 70], [5, 1500], [4, 70], [3, 70], [2, 70]], Kneel: [[1, 1100], [6, 50], [7, 50], [8, 50], [9, 1500], [8, 50], [7, 50], [6, 50]], Kick: [[1, 1100], [16, 500]] }
+const IDEAS = { board: ['Board', 'One page per outfit. Every frame has a place, and missing ones show as shadows'], glass: ['Glass', 'For checking. Pull the layers apart, and look at hands, feet and face up close'], time: ['Timeline', 'Starts from the motion. All outfits play together, and + adds a frame between two'] }
+let view, proj = 2, sel = 8, picks = new Set(), filter = 'All', scene = 'Hug', at = 0, playing = true, slow = 1, spread = 1, off = new Set(), seen = {}, kept = new Set([2, 3, 4, 5]), spot = null, askAt = null, left = 0
+const img = (p, n, c = '') => (pic(p, n) ? `<img src="${pic(p, n)}" alt="" class="${c}">` : `<img src="${hers(n)}" alt="" class="ghost ${c}">`)
+const press = (box, b) => $$('button', box).forEach((x) => x.setAttribute('aria-pressed', x === b))
+
+function show(v) {
+  view = v; $$('.view').forEach((e) => e.classList.toggle('on', e.id === v)); press($('#which'), $(`#which [data-v=${v}]`)); $('#idea').textContent = IDEAS[v][1]
+  ;({ board, glass, time })[v](); history.replaceState(null, '', '#' + v)
+}
+$('#which').innerHTML = Object.entries(IDEAS).map(([k, [n]]) => `<button data-v="${k}">${n}</button>`).join('')
+$('#which').onclick = (e) => e.target.dataset.v && show(e.target.dataset.v)
+
+function board() {
+  const p = P[proj], miss = p.all.filter((n) => !pic(p, n)); $('#crumb').textContent = ''; $('#work').textContent = ''
+  $('.shelf').innerHTML = P.map((q, i) => { const d = q.all.filter((n) => pic(q, n)).length; return `<button class="proj" data-p="${i}" aria-pressed="${i === proj}"><img src="${pic(q, 1) || pic(q, 2)}" data-loop="${i}" alt=""><b>${q.name}</b><small>${d} of ${q.all.length}</small><span class="bar"><i style="width:${d / q.all.length * 100}%"></i></span></button>` }).join('') + '<button>New outfit</button>'
+  $('#pname').textContent = p.name; $('#pcount').textContent = miss.length ? `${miss.length} to paint${p.check?.length ? `, ${p.check.length} to check` : ''}` : 'Complete'
+  $('#filter').innerHTML = ['All', 'To paint', 'To check'].map((f) => `<button aria-pressed="${f === filter}">${f}</button>`).join('')
+  const ok = (n) => filter === 'All' || (filter === 'To paint' ? !pic(p, n) : p.check?.includes(n))
+  $('.scenes').innerHTML = SCENES.map(([s, l]) => [s, l.filter((n) => p.all.includes(n) && ok(n))]).filter(([, l]) => l.length).map(([s, l]) => `<section class="scene"><h3>${s}</h3><ul>${l.map((n) => `<li><button class="cell plate ${p.check?.includes(n) ? 'check' : ''} ${picks.has(n) ? 'pick' : ''}" data-n="${n}" aria-pressed="${n === sel}">${img(p, n)}<span>${NAMES[n - 1]}</span></button></li>`).join('')}</ul></section>`).join('')
+  const go = picks.size ? [...picks] : miss; $('.tray').style.visibility = miss.length ? '' : 'hidden'; $('#tn').textContent = `${go.length} ${go.length === 1 ? 'frame' : 'frames'}`
+  const pc = $('#how button:last-child').getAttribute('aria-pressed') === 'true'; $('#tx').textContent = pc ? `free, about ${Math.ceil(go.length * 2.5)} min` : 'price shown before sending'; $('#paint').textContent = picks.size ? 'Paint picked' : 'Paint all missing'
+  const has = pic(p, sel); $('#board .insp').innerHTML = `<div class="row"><h2>${NAMES[sel - 1]}</h2><span class="push muted">${has ? (p.check?.includes(sel) ? 'To check' : 'Finished') : 'Not painted yet'}</span></div><div class="wipe" style="--x:50%">${has ? `<img src="${pic(p, sel)}" alt="Dots"><div class="over" style="position:absolute;inset:0;background:var(--stage)"><img src="${hers(sel)}" alt="Her frame"></div><i></i><span style="left:8px">Frame</span><span style="right:8px">Dots</span>` : img(p, sel)}</div>${has ? `<div class="row"><button class="main" id="tog" style="flex:1">Look closer</button><button>Redo</button><button>Edit dots</button></div>` : `<div class="row"><button class="main" style="flex:1" id="add">${picks.has(sel) ? 'Leave out' : 'Pick for painting'}</button></div>`}<h3>In motion</h3><div class="plate" style="height:210px;display:grid;place-items:center;flex:none"><img data-loop="${proj}" src="${pic(p, 1) || pic(p, 2) || hers(1)}" alt="" style="width:200px;height:200px"></div>`
+}
+$('#board').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.p) { proj = +b.dataset.p; picks.clear(); if (!P[proj].all.includes(sel)) sel = 3 } else if (b.dataset.n) { sel = +b.dataset.n } else if (b.parentNode.id === 'filter') filter = b.textContent
+  else if (b.parentNode.id === 'how') press($('#how'), b); else if (b.id === 'add') picks.has(sel) ? picks.delete(sel) : picks.add(sel); else if (b.id === 'tog') return P[proj].own || show('glass'); else return
+  board()
+})
+$('#board').addEventListener('pointermove', (e) => { const w = e.target.closest('.wipe'); if (w) { const r = w.getBoundingClientRect(); w.style.setProperty('--x', `${Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100))}%`) } })
+
+const SPOTS = (n) => (n === 10 || n === 11 ? { Face: [140, 90], Hands: [120, 120], Feet: [12, 115] } : n === 16 ? { Face: [78, 52], Hands: [128, 128], Feet: [38, 92] } : n > 5 && n < 10 ? { Face: [78, 52], Hands: [62, 112], Feet: [124, 135] } : { Face: [78, 52], Hands: [64, 112], Feet: [45, 140] })
+function glass() {
+  const p = P[proj].own ? P[proj = 2] : P[proj]; const have = p.all.filter((n) => pic(p, n)); if (!have.includes(sel)) sel = have[0]
+  const q = p.has[sel], L = [['Frame', hers(sel)], ['Painting', painting(p, sel)], ['Dots', pic(p, sel)]]
+  $('#crumb').textContent = p.name; $('#gname').textContent = NAMES[sel - 1]; $('.stack').style.setProperty('--s', spread)
+  $('.stack').innerHTML = L.map(([n, u], i) => `<div class="layer ${off.has(n) ? 'off' : ''}" style="--n:${i - 1}"><img src="${u}" alt="${n}"><span>${n}</span></div>`).join('')
+  $('#lay').innerHTML = L.map(([n]) => `<button aria-pressed="${!off.has(n)}">${n}</button>`).join('')
+  const s = SPOTS(sel); if (!s[spot]) spot = 'Face'; const done = (seen[sel] ??= new Set()); done.add(spot)
+  $('.checks').innerHTML = Object.keys(s).map((k) => `<button data-k="${k}" aria-pressed="${k === spot}" class="${done.has(k) ? 'done' : ''}">${k}</button>`).join('')
+  lens(...s[spot]); $('#gnote').textContent = 'Move over the picture to look anywhere.'
+  $('.film').innerHTML = have.map((n) => `<button class="cell plate ${kept.has(n) || proj === 1 ? 'kept' : 'check'}" data-n="${n}" aria-pressed="${n === sel}">${img(p, n)}<span>${NAMES[n - 1]}</span></button>`).join(''); $('.film [aria-pressed=true]').scrollIntoView({ inline: 'nearest' })
+}
+function lens(x, y) {
+  const p = P[proj], z = 4.5 * 1, w = ($('#l1').clientWidth || 168), h = 166
+  ;[['#l1', painting(p, sel)], ['#l2', pic(p, sel)]].forEach(([id, u]) => { const e = $(id); e.style.backgroundImage = `url("${u}")`; e.style.backgroundSize = `${200 * z}px`; e.style.backgroundPosition = `${-(x * z)}px ${-(y * z)}px` })
+}
+$('.deep').addEventListener('pointermove', (e) => { if (spread > .02) return; const r = $('.stack').getBoundingClientRect(); lens((e.clientX - r.left) / r.width * 200 - 18, (e.clientY - r.top) / r.height * 200 - 18) })
+$('#spread').oninput = (e) => { spread = e.target.value / 100; $('.stack').style.setProperty('--s', spread) }
+const keep = () => { kept.add(sel); P[proj].check = P[proj].check.filter((n) => n !== sel); const l = P[proj].all.filter((n) => pic(P[proj], n)); sel = l.find((n) => P[proj].check.includes(n)) ?? l[(l.indexOf(sel) + 1) % l.length]; spot = 'Face'; glass() }
+$('#glass').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.parentNode.id === 'lay') { const n = b.textContent; off.has(n) ? off.delete(n) : off.add(n) } else if (b.dataset.k) spot = b.dataset.k; else if (b.dataset.n) { sel = +b.dataset.n; spot = 'Face' } else if (b.id === 'keep') return keep(); else return
+  glass()
+})
+
+const width = (ms) => 1 + Math.log2(ms / 50) * .55
+function time() {
+  const m = MOVES[scene]; $('#crumb').textContent = scene; at %= m.length
+  $('.scn').innerHTML = SCENES.map(([s, l]) => `<button aria-pressed="${s === scene}" data-s="${s}" ${MOVES[s] ? '' : 'style="opacity:.55"'}><img src="${hers(l.at(-1))}" alt=""><span>${s}</span></button>`).join('')
+  $('.live').innerHTML = P.map((p, i) => `<figure><img data-live="${i}" alt=""><figcaption>${p.name}</figcaption></figure>`).join('')
+  $('.ruler').innerHTML = m.map(([, ms]) => `<span style="--w:${width(ms)}">${ms} ms</span>`).join('')
+  $('#lanes').innerHTML = P.map((p, i) => `<div class="lane"><b>${p.name}</b><ol>${m.map(([n], k) => `<li style="--w:${width(m[k][1])}"><button class="step plate" data-k="${k}" aria-label="${p.name}, ${NAMES[n - 1]}">${img(p, n)}</button>${k < m.length - 1 ? `<button class="plus ${askAt?.[0] === i && askAt[1] === k ? 'on' : ''}" data-i="${i}" data-a="${k}" aria-label="New frame after ${NAMES[n - 1]}">+</button>` : ''}</li>`).join('')}</ol></div>`).join('')
+  ask(); tick(true)
+}
+function ask() {
+  const e = $('.ask'), m = MOVES[scene]; e.classList.toggle('on', !!askAt); if (!askAt) return
+  const [i, k] = askAt, p = P[i]; e.innerHTML = `<figure>${img(p, m[k][0])}<figcaption>${NAMES[m[k][0] - 1]}</figcaption></figure><figure><div class="hole">+</div><figcaption>New</figcaption></figure><figure>${img(p, m[k + 1][0])}<figcaption>${NAMES[m[k + 1][0] - 1]}</figcaption></figure><input class="in" aria-label="What moves" placeholder="What moves, and where to"><div class="row"><button>Draw it myself</button><button class="push" id="no">Cancel</button><button class="main">Paint with Google</button></div>`
+}
+function tick(now) {
+  const m = MOVES[scene], [n, ms] = m[at]; $$('[data-live]').forEach((e) => { const p = P[+e.dataset.live], u = pic(p, n); e.src = u || hers(n); e.classList.toggle('ghost', !u) })
+  $$('.step').forEach((b) => b.setAttribute('aria-current', +b.dataset.k === at)); $('#ms').textContent = `${NAMES[n - 1]}, ${ms} ms`; left = ms * slow
+}
+$('#time').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  if (b.dataset.s && MOVES[b.dataset.s]) { scene = b.dataset.s; at = 0; askAt = null; time() } else if (b.dataset.a) { askAt = [+b.dataset.i, +b.dataset.a]; time() } else if (b.id === 'no') { askAt = null; time() }
+  else if (b.dataset.k) { at = +b.dataset.k; playing = false; $('#play').textContent = 'Play'; tick() } else if (b.id === 'play') { playing = !playing; b.textContent = playing ? 'Stop' : 'Play' } else if (b.parentNode.id === 'speed') { press($('#speed'), b); slow = { Normal: 1, Half: 2, Quarter: 4 }[b.textContent] }
+})
+let was = performance.now(), loop = 0, hold = 0
+setInterval(() => {
+  const t = performance.now(), d = t - was; was = t; if (document.hidden) return
+  if (view === 'time' && playing && (left -= d) <= 0) { at = (at + 1) % MOVES[scene].length; tick() }
+  if (view === 'board' && !document.documentElement.classList.contains('calm') && (hold -= d) <= 0) { loop = (loop + 1) % 8; const [n, ms] = MOVES.Hug[loop]; hold = ms; $$('[data-loop]').forEach((e) => { const u = pic(P[+e.dataset.loop], n); if (u) e.src = u }) }
+}, 25)
+$('#theme').onclick = (e) => { const r = document.documentElement, l = r.dataset.theme === 'light'; r.dataset.theme = l ? 'dark' : 'light'; e.target.textContent = l ? 'Light' : 'Dark' }
+$('#calm').onclick = (e) => e.target.setAttribute('aria-pressed', document.documentElement.classList.toggle('calm'))
+addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT') return; if (view === 'glass') { if (e.key === 'k') keep(); if (e.key === ' ') { e.preventDefault(); spread = spread > .5 ? 0 : 1; $('#spread').value = spread * 100; $('.stack').style.setProperty('--s', spread) } } })
+show(IDEAS[location.hash.slice(1)] ? location.hash.slice(1) : 'board')
+</script>
+</body>
+</html>

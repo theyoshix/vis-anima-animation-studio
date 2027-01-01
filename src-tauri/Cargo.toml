@@ -1,0 +1,49 @@
+[package]
+name = "vis-anima-animation-studio"
+version = "0.1.0"
+description = "Vis Anima Animation Studio"
+license = "MIT"
+edition = "2024"
+publish = false
+
+[features]
+# For the installer: it uses what was installed with it, and never the code it was built from.
+installed = []
+
+[lib]
+name = "studio_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+base64 = "0.22"
+blake2 = { version = "0.11", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+png = "0.18"
+gif = "0.14"
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+color_quant = "1.1"
+getrandom = "0.4"
+keyring = { version = "3", features = ["windows-native"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell"] }
+
+# Without this, one password takes many seconds in the tests.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

@@ -1,0 +1,31 @@
+{
+  "name": "vis-anima-animation-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit && node scripts/kit.mjs --check",
+    "kit": "node scripts/kit.mjs",
+    "app": "tauri dev",
+    "app:build": "tauri build --no-bundle",
+    "installer": "tauri build --config src-tauri/tauri.installer.conf.json",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/saira-semi-condensed": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "*",
+    "vite": "^8.4.1"
+  }
+}

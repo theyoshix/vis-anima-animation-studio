@@ -1,0 +1,197 @@
+{
+ "name": "Sitting",
+ "own": "Usual",
+ "dots": 200,
+ "finish": "general",
+ "scenes": [
+  {
+   "name": "Sitting",
+   "frames": [
+    {
+     "key": "01",
+     "name": "Sitting"
+    },
+    {
+     "key": "02",
+     "name": "Eyes closed"
+    },
+    {
+     "key": "03",
+     "name": "Happy"
+    }
+   ],
+   "steps": [
+    [
+     "01",
+     1800
+    ],
+    [
+     "02",
+     120
+    ],
+    [
+     "01",
+     1400
+    ],
+    [
+     "03",
+     900
+    ]
+   ]
+  },
+  {
+   "name": "Umbrella",
+   "frames": [
+    {
+     "key": "04",
+     "name": "Umbrella"
+    },
+    {
+     "key": "05",
+     "name": "Umbrella closed"
+    },
+    {
+     "key": "06",
+     "name": "Umbrella happy"
+    }
+   ],
+   "steps": [
+    [
+     "04",
+     1800
+    ],
+    [
+     "05",
+     120
+    ],
+    [
+     "04",
+     1400
+    ],
+    [
+     "06",
+     900
+    ]
+   ]
+  },
+  {
+   "name": "Hug",
+   "frames": [
+    {
+     "key": "07",
+     "name": "Hug 1"
+    },
+    {
+     "key": "08",
+     "name": "Hug 2"
+    }
+   ],
+   "steps": [
+    [
+     "01",
+     1100
+    ],
+    [
+     "07",
+     90
+    ],
+    [
+     "08",
+     1500
+    ],
+    [
+     "07",
+     90
+    ]
+   ]
+  },
+  {
+   "name": "Kneel",
+   "frames": [
+    {
+     "key": "09",
+     "name": "Kneel"
+    }
+   ],
+   "steps": [
+    [
+     "01",
+     1100
+    ],
+    [
+     "09",
+     1500
+    ]
+   ]
+  },
+  {
+   "name": "Kick",
+   "frames": [
+    {
+     "key": "10",
+     "name": "Kick"
+    }
+   ],
+   "steps": [
+    [
+     "01",
+     1100
+    ],
+    [
+     "10",
+     500
+    ]
+   ]
+  },
+  {
+   "name": "Lying",
+   "frames": [
+    {
+     "key": "11",
+     "name": "Sleep"
+    },
+    {
+     "key": "12",
+     "name": "Drowsy"
+    }
+   ],
+   "steps": [
+    [
+     "11",
+     1500
+    ],
+    [
+     "12",
+     900
+    ]
+   ]
+  },
+  {
+   "name": "Stretch",
+   "frames": [
+    {
+     "key": "13",
+     "name": "Stretch"
+    },
+    {
+     "key": "14",
+     "name": "Stretch more"
+    }
+   ],
+   "steps": [
+    [
+     "01",
+     500
+    ],
+    [
+     "13",
+     1400
+    ],
+    [
+     "14",
+     1400
+    ]
+   ]
+  }
+ ]
+}

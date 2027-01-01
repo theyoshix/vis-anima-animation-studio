@@ -1,0 +1,13 @@
+{
+ "art": { "up": "pictures/sitting.png", "shut": "pictures/eyes closed.png", "happy": "pictures/happy.png", "down": "pictures/sitting.png" },
+ "to": "sitting.webp",
+ "crop": [32, 4, 176, 198],
+ "seat": 147,
+ "head": { "in": [[56, 24, 131, 94]] },
+ "sway": [{ "in": [[127, 130, 166, 198]], "from": 134, "reach": 46, "by": 5 }],
+ "legs": [
+  { "in": [[66, 149, 90, 190]], "from": 150, "by": -3 },
+  { "in": [[90, 149, 112, 190]], "from": 150, "by": 3 }
+ ],
+ "flick": [[86, 25, 101, 47, 1]]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "Nocturne stage",
+ "size": 256,
+ "root": "{Nocturne}/app/src/luna",
+ "sheets": {"star": {"file": "lunaris-star.webp", "high": 242, "at": [58, 8]}, "candy": {"file": "lunaris-candy.webp", "high": 242, "at": [58, 8]}},
+ "animations": [
+  {
+   "name": "Star, frames",
+   "parts": [
+    {
+     "columns": ["name", "body", "arm", "legs", "skirt"],
+     "label": ["name"],
+     "rows": [
+      ["Stand", 1, 2, 8, 9],
+      ["Hand left", 11, -1, 8, 9],
+      ["Hand right", 12, -1, 8, 9],
+      ["Arm up", 13, -1, 8, 9],
+      ["Jump", 1, 2, 10, -1],
+      ["Landing", 1, 2, 14, 15],
+      ["Foot down", 1, 2, 16, 9],
+      ["Kick", 1, 2, 17, 9],
+      ["Side step", 1, 2, 18, 9]
+     ],
+     "layers": [["star", 0, 0], ["star", "legs", 0], ["star", "skirt", 0], ["star", "body", 0], ["star", "arm", 0], ["star", 3, 0]]
+    }
+   ]
+  },
+  {
+   "name": "Star, faces",
+   "parts": [
+    {
+     "columns": ["name", "eyes", "mouth"],
+     "label": ["name"],
+     "rows": [["singing", -1, -1], ["half open", -1, 7], ["smiling", -1, 6], ["eyes shut, singing", 4, -1], ["eyes shut", 4, 6], ["happy, singing", 5, -1], ["happy", 5, 6]],
+     "layers": [["star", 0, 0], ["star", 8, 0], ["star", 9, 0], ["star", 1, 0], ["star", "eyes", 0], ["star", "mouth", 0], ["star", 2, 0], ["star", 3, 0]]
+    }
+   ]
+  },
+  {
+   "name": "Candy, frames",
+   "parts": [
+    {
+     "columns": ["name", "body", "arm", "legs", "skirt"],
+     "label": ["name"],
+     "rows": [
+      ["Stand", 1, 2, 8, 9],
+      ["Hand in", 11, -1, 8, 9],
+      ["Hand out", 12, -1, 8, 9],
+      ["Arm up", 13, -1, 8, 9],
+      ["Jump", 1, 2, 10, -1],
+      ["Curtsy", 1, 2, 14, 15],
+      ["Foot down", 1, 2, 16, 9],
+      ["Heel", 1, 2, 17, 9],
+      ["Toe", 1, 2, 18, 9],
+      ["Leg out", 1, 2, 19, 9],
+      ["Crossed", 1, 2, 20, 9]
+     ],
+     "layers": [["candy", 0, 0], ["candy", "legs", 0], ["candy", "skirt", 0], ["candy", "body", 0], ["candy", "arm", 0], ["candy", 3, 0]]
+    }
+   ]
+  },
+  {
+   "name": "Candy, faces",
+   "parts": [
+    {
+     "columns": ["name", "eyes", "mouth"],
+     "label": ["name"],
+     "rows": [["singing", -1, -1], ["half open", -1, 7], ["smiling", -1, 6], ["eyes shut, singing", 4, -1], ["eyes shut", 4, 6], ["happy, singing", 5, -1], ["happy", 5, 6]],
+     "layers": [["candy", 0, 0], ["candy", 8, 0], ["candy", 9, 0], ["candy", 1, 0], ["candy", "eyes", 0], ["candy", "mouth", 0], ["candy", 2, 0], ["candy", 3, 0]]
+    }
+   ]
+  }
+ ]
+}

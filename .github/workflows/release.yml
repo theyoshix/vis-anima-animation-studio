@@ -1,0 +1,80 @@
+# Builds the installer and puts it in a DRAFT release, with latest.json, which is where Lunamere looks for new versions.
+# Nothing is public until the draft is published. Publish it as a full release, not a pre-release.
+#
+# To release: set the version in package.json, src-tauri/tauri.conf.json and src-tauri/Cargo.toml, write
+# docs/releases/v<version>.md (what's new), commit, then push a tag v<version>. "Build only" (from the Actions tab)
+# keeps the installer with the run instead.
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY (what's in the key file) and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+# The public key goes in src-tauri/tauri.release.conf.json, and in Lunamere's catalog.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      build_only: { description: Build only (no release), type: boolean, default: true }
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      BUILD_ONLY: ${{ inputs.build_only }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: { workspaces: src-tauri -> target }
+
+      # Anything that would make a bad release stops it here, before the long part.
+      - name: Ready to release?
+        id: ready
+        shell: bash
+        env:
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "$(node -p "require('./src-tauri/tauri.conf.json').version")" = "$v" ] || { echo "::error::tauri.conf.json isn't at $v like package.json"; exit 1; }
+          grep -q "^version = \"$v\"" src-tauri/Cargo.toml || { echo "::error::Cargo.toml isn't at $v like package.json"; exit 1; }
+          [ "$BUILD_ONLY" = true ] && exit 0
+          [ -z "$TAG" ] || [ "$TAG" = "v$v" ] || { echo "::error::The tag is $TAG but the version is $v"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::The TAURI_SIGNING_PRIVATE_KEY secret is missing"; exit 1; }
+          node -e "process.exit(require('./src-tauri/tauri.release.conf.json').plugins?.updater?.pubkey ? 0 : 1)" || { echo "::error::No public key in tauri.release.conf.json"; exit 1; }
+          [ -f "docs/releases/v$v.md" ] || { echo "::error::Write docs/releases/v$v.md first"; exit 1; }
+          { echo 'notes<<NOTES_END'; cat "docs/releases/v$v.md"; echo; echo 'NOTES_END'; } >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+      - run: npm run check
+
+      - name: Build only
+        if: ${{ inputs.build_only }}
+        run: npm run installer
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.build_only }}
+        with:
+          {
+            name: vis-anima-animation-studio-installer,
+            path: src-tauri/target/release/bundle/nsis/*.exe,
+            if-no-files-found: error,
+          }
+
+      - name: Build and draft the release
+        if: ${{ !inputs.build_only }}
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          args: --config src-tauri/tauri.installer.conf.json --config src-tauri/tauri.release.conf.json
+          tagName: v__VERSION__
+          releaseName: Vis Anima Animation Studio __VERSION__
+          releaseBody: ${{ steps.ready.outputs.notes }}
+          releaseDraft: true
+          includeUpdaterJson: true
+          updaterJsonPreferNsis: true

@@ -1,0 +1,54 @@
+{
+ "name": "Nocturne poses",
+ "root": "{Nocturne}/app/src/luna",
+ "sheets": {
+  "sitting": {"file": "lunaris-bare.webp", "high": 194, "at": [20, 4]},
+  "nap": {"file": "lunaris-nap.webp", "high": 194, "at": [5, 4]},
+  "stretch": {"file": "lunaris-stretch.webp", "high": 194, "at": [8, 4]},
+  "change": {"file": "lunaris-change.webp", "high": 194, "at": [8, 4]}
+ },
+ "animations": [{"name": "Sitting, frames", "parts": [
+   {"columns": ["name", "body", "beside"], "label": ["name"],
+    "rows": [
+      ["Umbrella", 5, 8],
+      ["No umbrella", 5, 9],
+      ["Hug 1", 17, -1],
+      ["Hug 2", 18, -1],
+      ["Hug 3", 19, -1],
+      ["Hug 4", 15, -1],
+      ["Kneel 1", 20, -1],
+      ["Kneel 2", 21, -1],
+      ["Kneel 3", 22, -1],
+      ["Kneel 4", 16, -1]
+    ],
+    "layers": [["sitting", 2, 0], ["sitting", "body", 0], ["sitting", "beside", 0], ["sitting", 10, 0]]},
+   {"columns": ["name", "head"], "label": ["name"],
+    "rows": [
+      ["Sleep", 13],
+      ["Drowsy", 16]
+    ],
+    "layers": [["nap", 12, 0], ["nap", 1, 0], ["nap", "head", 0]]},
+   {"columns": ["name", "pose"], "label": ["name"],
+    "rows": [
+      ["Stretch 1", 10],
+      ["Stretch 2", 8],
+      ["Stretch 3", 12],
+      ["Stretch 4", 14]
+    ],
+    "layers": [["stretch", 2, 0], ["stretch", 7, 0], ["stretch", "pose", 0]]},
+   {"columns": ["name", "act"], "label": ["name"],
+    "rows": [
+      ["Kick", 16],
+      ["Pulls", 23],
+      ["Pop", 25],
+      ["Drops", 26],
+      ["Lifts", 27],
+      ["Puts down", 28],
+      ["Leans", 31],
+      ["One sock", 33],
+      ["Other sock", 34],
+      ["Holds", 36]
+    ],
+    "layers": [["change", 2, 0], ["change", "act", 0], ["change", 10, 0]]}
+ ]}]
+}
